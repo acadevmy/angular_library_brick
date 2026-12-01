@@ -17,7 +17,7 @@
     "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2024",
-    "module": "ES2024",
+    "module": "preserve",
     "lib": [
       "ES2024",
       "dom"

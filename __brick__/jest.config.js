@@ -1,6 +1,7 @@
+const { createEsmPreset } = require("jest-preset-angular/presets");
+
 module.exports = {
-  // Required for ESM support
-  preset: "jest-preset-angular/presets/defaults-esm",
+  ...createEsmPreset({ tsconfig: "<rootDir>/tsconfig.lib.spec.json" }),
   testMatch: ["<rootDir>/src/**/*.(spec|jest).ts"],
   setupFilesAfterEnv: ["<rootDir>/src/setup-jest.ts"],
   moduleNameMapper: {
@@ -8,14 +9,4 @@ module.exports = {
       "<rootDir>/node_modules/rxjs/dist/bundles/rxjs.umd.js",
     tslib: "<rootDir>/node_modules/tslib/tslib.es6.mjs",
   },
-  transform: {
-    '^.+\\.(ts)$': [
-      'ts-jest',
-      {
-        tsconfig: './tsconfig.lib.spec.json',
-        useESM: true,
-      },
-    ],
-  },
-  extensionsToTreatAsEsm: [".ts"]
 };
